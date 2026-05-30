@@ -1,0 +1,110 @@
+.app {
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+.todo-container {
+  width: 100%;
+  max-width: 500px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid gray;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.add-btn {
+  padding: 12px 20px;
+  border: none;
+  background-color: black;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  opacity: 0.8;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px;
+  margin-bottom: 10px;
+
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.todo-text {
+  font-size: 18px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.complete-btn,
+.delete-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.complete-btn {
+  background-color: green;
+  color: white;
+}
+
+.delete-btn {
+  background-color: crimson;
+  color: white;
+}
+
+.complete-btn:hover,
+.delete-btn:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .todo-container {
+    margin: 10px;
+  }
+
+  .todo-item {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .form {
+    flex-direction: column;
+  }
+}
+
+.error {
+  color: red;
+  margin-bottom: 10px;
+}
