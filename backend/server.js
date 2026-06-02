@@ -9,7 +9,12 @@ const todoRoutes = require("./routes/todoRoutes");
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin:
+      "https://todo-app.vercel.app",
+  })
+);
 
 app.use(express.json());
 
