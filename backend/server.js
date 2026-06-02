@@ -12,7 +12,7 @@ const app = express();
 app.use(
   cors({
     origin:
-      "https://todo-app.vercel.app",
+      "https://todo-mern-app-theta.vercel.app/",
   })
 );
 
