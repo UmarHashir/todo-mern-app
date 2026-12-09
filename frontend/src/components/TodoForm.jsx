@@ -1,27 +1,29 @@
-function TodoForm({
-  text,
-  setText,
-  addTodo,
-}) {
+function TodoForm({ text, setText, addTodo, disabled }) {
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    addTodo();
+  };
+
   return (
-    <div className="form">
+    <form className="form" onSubmit={handleSubmit}>
       <input
         type="text"
-        placeholder="Enter todo"
+        placeholder="Add a new todo..."
+        aria-label="New todo text"
+        maxLength={200}
         value={text}
-        onChange={(e) =>
-          setText(e.target.value)
-        }
+        onChange={(event) => setText(event.target.value)}
         className="todo-input"
       />
 
       <button
-        onClick={addTodo}
+        type="submit"
         className="add-btn"
+        disabled={disabled || !text.trim()}
       >
         Add
       </button>
-    </div>
+    </form>
   );
 }
 
