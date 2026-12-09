@@ -1,18 +1,22 @@
 import axios from "axios";
 
-const API = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_URL,
-});
+// VITE_API_URL should be the backend origin (no trailing "/todos").
+// Falls back to the local backend during development.
+const baseURL = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
 
-export const getTodos = () =>
-  API.get("/todos");
+const API = axios.create({ baseURL });
 
-export const addTodo = (text) =>
-  API.post("/todos", { text });
+export const getTodos = () => API.get("/todos");
 
-export const deleteTodo = (id) =>
-  API.delete(`/todos/${id}`);
+export const addTodo = (text) => API.post("/todos", { text });
 
-export const toggleTodo = (id) =>
-  API.put(`/todos/${id}`);
+// PATCH updates text and/or completed state; returns the updated todo.
+export const updateTodo = (id, updates) =>
+  API.patch(`/todos/${id}`, updates);
+
+export const deleteTodo = (id) => API.delete(`/todos/${id}`);
+
+// Restores the starter demo tasks (public demo — see README).
+export const resetDemoTodos = () => API.post("/todos/reset-demo");
